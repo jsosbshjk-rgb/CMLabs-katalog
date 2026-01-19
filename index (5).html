@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Золотий на чорному — Каталог CM Labs</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            background-color:#0a0a0a;
+            color:#d4af37;
+            font-family:'Segoe UI',system-ui,sans-serif;
+            min-height:100vh;
+            line-height:1.5;
+            background-image:linear-gradient(to bottom,rgba(0,0,0,0.4)0%,rgba(0,0,0,0.85)60%);
+            background-attachment:fixed;
+        }
+        .logo {
+            position:absolute;
+            top:10vh; left:50%; transform:translateX(-50%);
+            width:auto; height:22vh; max-width:80vw;
+            z-index:90; transition:all 0.5s ease; pointer-events:none;
+        }
+        @media (max-width:768px) {
+            .logo { position:fixed; top:0.8rem; left:0.8rem; height:50px; transform:none;
+                    opacity:0.95; z-index:999; box-shadow:0 3px 12px rgba(0,0,0,0.6); border-radius:8px; }
+            .logo:not(.scrolled) { top:8vh; left:50%; transform:translateX(-50%); height:14vh; }
+        }
+        nav {
+            background:rgba(0,0,0,0.8); padding:0.9rem 1rem; position:sticky; top:0; z-index:100;
+            backdrop-filter:blur(10px); border-bottom:1px solid #d4af37; text-align:center;
+        }
+        nav a {
+            color:#d4af37; text-decoration:none; margin:0 0.9rem; font-size:1.05rem; font-weight:500;
+            transition:all 0.25s ease;
+        }
+        nav a:hover, nav a.active { color:#f5d76e; text-shadow:0 0 10px rgba(212,175,55,0.7); }
+        main { max-width:1240px; margin:0 auto; padding:12rem 1rem 5rem; }
+        @media (max-width:768px) { main { padding-top:9rem; padding-left:0.8rem; padding-right:0.8rem; } }
+        h1 { font-size:3.2rem; margin:1.5rem 0 1rem; text-align:center; letter-spacing:2px;
+             text-shadow:0 0 20px rgba(212,175,55,0.5); }
+        @media (max-width:768px) { h1 { font-size:2.6rem; } }
+        h2 { font-size:2.1rem; margin:2.5rem 0 1.2rem; color:#f5d76e; text-align:center; }
+        @media (max-width:768px) { h2 { font-size:1.8rem; } }
+        p, li { font-size:1.05rem; margin:0 auto 1rem; color:#e0c070; max-width:90ch; }
+        @media (max-width:768px) { p, li { font-size:1rem; } }
+        .highlight { color:#ffd700; font-weight:700; }
+        .container { text-align:center; }
+        .gallery {
+            display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+            gap:1.4rem; margin:1.8rem auto; max-width:1180px;
+        }
+        @media (max-width:768px) { .gallery { gap:1.2rem; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); } }
+        @media (max-width:480px) { .gallery { grid-template-columns:1fr; } }
+        .product {
+            background:rgba(0,0,0,0.65); border:1px solid #d4af37; border-radius:12px;
+            overflow:hidden; transition:all 0.35s ease; text-align:center;
+            padding:1rem 1rem 1.4rem; display:flex; flex-direction:column;
+            justify-content:space-between;
+        }
+        .product:hover { transform:translateY(-8px); box-shadow:0 12px 30px rgba(212,175,55,0.35); }
+        .product img { width:100%; height:200px; object-fit:cover; border-radius:8px; margin-bottom:0.9rem; }
+        @media (max-width:768px) { .product img { height:180px; } }
+        .product h3 { font-size:1.35rem; margin:0.5rem 0 0.3rem; color:#ffd700; }
+        @media (max-width:768px) { .product h3 { font-size:1.25rem; } }
+        .product p { font-size:0.98rem; margin:0 0 0.9rem; }
+        .price {
+            font-size:1.5rem; font-weight:900; color:#ffd700; margin:0.8rem 0 1rem;
+            text-shadow:0 0 8px rgba(255,215,0,0.6); animation:priceGlow 3.2s ease-in-out infinite;
+        }
+        @keyframes priceGlow {
+            0%,100% { text-shadow:0 0 8px rgba(255,215,0,0.6),0 0 14px rgba(255,215,0,0.4); }
+            50% { text-shadow:0 0 14px rgba(255,215,0,0.9),0 0 22px rgba(255,215,0,0.7); }
+        }
+        @media (max-width:768px) { .price { font-size:1.4rem; } }
+        .add-to-cart-area {
+            display:flex; align-items:center; justify-content:center; gap:0.7rem; margin:0.6rem 0;
+        }
+        .quantity-btn {
+            background:#d4af37; color:#0a0a0a; border:none; width:38px; height:38px;
+            border-radius:50%; font-size:1.3rem; font-weight:bold; cursor:pointer;
+            transition:all 0.2s; touch-action:manipulation;
+        }
+        .quantity-btn:hover, .quantity-btn:active { background:#ffd700; transform:scale(1.08); }
+        .quantity-display { font-size:1.35rem; min-width:34px; text-align:center; }
+        .product-btn {
+            display:block; margin:0.6rem auto 0; padding:0.8rem 1.6rem;
+            background:#d4af37; color:#0a0a0a; font-size:1.05rem; font-weight:bold;
+            border:none; border-radius:30px; box-shadow:0 4px 15px rgba(212,175,55,0.35);
+            transition:all 0.3s ease; cursor:pointer; min-height:48px;
+        }
+        .product-btn:hover {
+            transform:translateY(-3px); box-shadow:0 8px 25px rgba(212,175,55,0.55);
+            background:#e6c24d;
+        }
+        .category-folder {
+            cursor:pointer; background:rgba(212,175,55,0.08); border:2px dashed #d4af37;
+            border-radius:12px; padding:1.2rem; text-align:center; transition:all 0.3s ease;
+        }
+        .category-folder:hover {
+            background:rgba(212,175,55,0.18); transform:translateY(-6px);
+            box-shadow:0 10px 25px rgba(212,175,55,0.3);
+        }
+        .category-folder img { width:100%; height:200px; object-fit:cover; border-radius:8px; margin-bottom:0.8rem; }
+        @media (max-width:768px) { .category-folder img { height:180px; } }
+        .category-folder h3 { margin:0.7rem 0; font-size:1.5rem; color:#ffd700; }
+        .category-folder p { margin:0.4rem 0; font-size:1rem; }
+        .sub-gallery {
+            display:none; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+            gap:1.4rem; margin-top:1.5rem;
+        }
+        .sub-gallery.active { display:grid; }
+        #cart-bar {
+            position:fixed; bottom:0; left:0; right:0;
+            background:rgba(10,10,10,0.94); backdrop-filter:blur(12px);
+            border-top:1px solid #d4af37; padding:0.9rem 1rem; text-align:center;
+            z-index:999; display:none; font-size:1.15rem; font-weight:600;
+            box-shadow:0 -4px 16px rgba(0,0,0,0.6);
+        }
+        #cart-bar button, #clear-cart-btn {
+            background:#d4af37; color:#0a0a0a; border:none; padding:0.7rem 1.5rem;
+            margin-left:0.8rem; border-radius:30px; font-weight:bold; cursor:pointer;
+            transition:all 0.3s; min-height:44px;
+        }
+        #cart-bar button:hover, #clear-cart-btn:hover {
+            background:#ffd700; box-shadow:0 0 16px rgba(255,215,0,0.5);
+        }
+        #clear-cart-btn {
+            background:#555; color:#fff;
+        }
+        #clear-cart-btn:hover { background:#777; }
+        @media (min-width:769px) {
+            #cart-bar { position:sticky; top:0; bottom:auto; border-top:none; border-bottom:1px solid #d4af37; box-shadow:none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cart-bar">
+        Кошик: <span id="cart-count">0</span> шт — <span id="cart-total"> ₴ 0</span>
+        <button onclick="orderCart()">Замовити все</button>
+        <button id="clear-cart-btn" onclick="clearCart()" style="display:none;">Очистити кошик</button>
+    </div>
+
+    <img class="logo" src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/image0-removebg-preview.png" alt="Логотип CM Labs">
+
+    <nav>
+        <a onclick="show('home')" class="active">Головна</a>
+        <a onclick="show('about')">Про нас</a>
+        <a onclick="show('contact')">Контакти</a>
+    </nav>
+
+    <main>
+        <section id="home">
+            <div class="container">
+                <h1>CMLabs👨‍🔧</h1>
+                <h3>Кава ✅ Засоби чищення ✅ Сиропи ✅ Запчастини ✅</h3>
+                <p>⬇️⬇️⬇️</p>
+                <p style="margin:2rem 0;opacity:0.6;">───────────────────────────────────────────────</p>
+
+                <h2>Наш асортимент</h2>
+
+                <div class="gallery">
+                    <!-- Папка Кава свіжообсмажена -->
+                    <div class="category-folder" onclick="toggleSubGallery('coffee-folder')">
+                        <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9A%D0%B0%D0%B2%D0%B0.png" alt="Кава свіжообсмажена">
+                        <h3>Кава свіжообсмажена</h3>
+                        <p>IMPERIAL, TONIC, DOMINION — свіжість і якість</p>
+                        <p style="font-size:0.95rem;opacity:0.8;">Натисніть, щоб розгорнути</p>
+                    </div>
+
+                    <div id="coffee-folder" class="sub-gallery">
+                        <!-- Кава IMPERIAL -->
+                        <div class="product" data-name="Кава IMPERIAL свіжообсмажена" data-price="1000">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9A%D0%B0%D0%B2%D0%B0.png" alt="IMPERIAL">
+                            <h3>IMPERIAL</h3>
+                            <p>Ідеальний баланс кислинки та гіркоти за рахунок правильного співвідношення арабіки та робусти</p>
+                            <div class="price">₴ 1000</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <!-- Кава TONIC -->
+                        <div class="product" data-name="Кава TONIC свіжообсмажена" data-price="950">
+                            <img src="https://via.placeholder.com/260x200/000000/FFD700?text=TONIC" alt="TONIC">
+                            <h3>TONIC</h3>
+                            <p>Яскравий, бадьорий смак з вираженою фруктовою кислинкою та легкими нотками цитрусу</p>
+                            <div class="price">₴ 950</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <!-- Кава DOMINION -->
+                        <div class="product" data-name="Кава DOMINION свіжообсмажена" data-price="1100">
+                            <img src="https://via.placeholder.com/260x200/000000/FFD700?text=DOMINION" alt="DOMINION">
+                            <h3>DOMINION</h3>
+                            <p>Глибокий, насичений смак з шоколадними та горіховими нотами, ідеально для еспресо</p>
+                            <div class="price">₴ 1100</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+                    </div>
+
+                    <!-- Папка Набори кавомана -->
+                    <div class="category-folder" onclick="toggleSubGallery('sets-folder')">
+                        <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9D%D0%B0%D0%B1%D1%96%D1%80%20%D0%BA%D0%B0%D0%B2%D0%BE%D0%BC%D0%B0%D0%BD%D0%B0%20Delonghi%20XL.png" alt="Набори">
+                        <h3>Набори кавомана</h3>
+                        <p>Delonghi XL/L, Saeco Philips XL/L, JURA/KRUPS, Nivona/Miele/Melitta</p>
+                        <p style="font-size:0.95rem;opacity:0.8;">Натисніть, щоб розгорнути</p>
+                    </div>
+
+                    <div id="sets-folder" class="sub-gallery">
+                        <div class="product" data-name="Набір кавомана для Delonghi (XL)" data-price="3500">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9D%D0%B0%D0%B1%D1%96%D1%80%20%D0%BA%D0%B0%D0%B2%D0%BE%D0%BC%D0%B0%D0%BD%D0%B0%20Delonghi%20XL.png" alt="Набір кавомана">
+                            <h3>Набір кавомана для Delonghi (XL)</h3>
+                            <p>Комплектація на 1–1,5 роки:</p>
+                            <ul style="list-style:none;padding:0 0.8rem;font-size:0.98rem;margin:0.4rem 0;">
+                                <li>• концентрат від накипу 1 л</li>
+                                <li>• таблетки від кавових смол (50 шт)</li>
+                                <li>• рідина для молочної системи</li>
+                                <li>• харчове мастило для бривера</li>
+                                <li>• редукційне мастило для трансмісії (за потреби відео)</li>
+                                <li>• кава Imperial свіжообсмажена</li>
+                            </ul>
+                            <div class="price">₴ 3500</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Набір кавомана для Delonghi (L)" data-price="3100">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9D%D0%B0%D0%B1%D1%96%D1%80%20%D0%BA%D0%B0%D0%B2%D0%BE%D0%BC%D0%B0%D0%BD%D0%B0%20Delonghi%20L.png" alt="Набір кавомана">
+                            <h3>Набір кавомана для Delonghi (L)</h3>
+                            <p>Комплектація на 1–1,5 роки:</p>
+                            <ul style="list-style:none;padding:0 0.8rem;font-size:0.98rem;margin:0.4rem 0;">
+                                <li>• концентрат від накипу 1 л</li>
+                                <li>• таблетки від кавових смол (50 шт)</li>
+                                <li>• харчове мастило для бривера</li>
+                                <li>• редукційне мастило для трансмісії (за потреби відео)</li>
+                                <li>• кава Imperial свіжообсмажена</li>
+                            </ul>
+                            <div class="price">₴ 3100</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Набір кавомана для Saeco Philips (XL)" data-price="3450">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9D%D0%B0%D0%B1%D1%96%D1%80%20%D0%BA%D0%B0%D0%B2%D0%BE%D0%BC%D0%B0%D0%BD%D0%B0%20Saeco%20Philips%20XL.png" alt="Набір кавомана">
+                            <h3>Набір кавомана для Saeco Philips (XL)</h3>
+                            <p>Комплектація на 1–1,5 роки:</p>
+                            <ul style="list-style:none;padding:0 0.8rem;font-size:0.98rem;margin:0.4rem 0;">
+                                <li>• концентрат від накипу 1 л</li>
+                                <li>• таблетки від кавових смол (50 шт)</li>
+                                <li>• харчове мастило для бривера</li>
+                                <li>• рідина для молочної системи</li>
+                                <li>• подовжена голка для мастила</li>
+                                <li>• кава Imperial свіжообсмажена</li>
+                            </ul>
+                            <div class="price">₴ 3450</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Набір кавомана для Saeco Philips (L)" data-price="3050">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9D%D0%B0%D0%B1%D1%96%D1%80%20%D0%BA%D0%B0%D0%B2%D0%BE%D0%BC%D0%B0%D0%BD%D0%B0%20Saeco%20Philips%20L.png" alt="Набір кавомана">
+                            <h3>Набір кавомана для Saeco Philips (L)</h3>
+                            <p>Комплектація на 1–1,5 роки:</p>
+                            <ul style="list-style:none;padding:0 0.8rem;font-size:0.98rem;margin:0.4rem 0;">
+                                <li>• концентрат від накипу 1 л</li>
+                                <li>• таблетки від кавових смол (50 шт)</li>
+                                <li>• харчове мастило для бривера</li>
+                                <li>• подовжена голка для мастила</li>
+                                <li>• кава Imperial свіжообсмажена</li>
+                            </ul>
+                            <div class="price">₴ 3050</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Набір кавомана JURA / KRUPS" data-price="3100">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9D%D0%B0%D0%B1%D1%96%D1%80%20%D0%BA%D0%B0%D0%B2%D0%BE%D0%BC%D0%B0%D0%BD%D0%B0%20JURA%20KRUPS.png" alt="Набір кавомана">
+                            <h3>Набір кавомана JURA / KRUPS</h3>
+                            <p>Комплектація на 1–1,5 роки:</p>
+                            <ul style="list-style:none;padding:0 0.8rem;font-size:0.98rem;margin:0.4rem 0;">
+                                <li>• концентрат від накипу 1 л</li>
+                                <li>• таблетки від кавових смол (50 шт)</li>
+                                <li>• рідина для молочної системи</li>
+                                <li>• кава Imperial свіжообсмажена</li>
+                            </ul>
+                            <div class="price">₴ 3100</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Набір кавомана Nivona / Miele / Melitta" data-price="3300">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9D%D0%B0%D0%B1%D1%96%D1%80%20%D0%BA%D0%B0%D0%B2%D0%BE%D0%BC%D0%B0%D0%BD%D0%B0%20Nivona%20Miele%20Melitta.png" alt="Набір кавомана">
+                            <h3>Набір кавомана Nivona / Miele / Melitta</h3>
+                            <p>Комплектація на 1–1,5 роки:</p>
+                            <ul style="list-style:none;padding:0 0.8rem;font-size:0.98rem;margin:0.4rem 0;">
+                                <li>• концентрат від накипу 1 л</li>
+                                <li>• таблетки від кавових смол (50 шт)</li>
+                                <li>• рідина для молочної системи</li>
+                                <li>• харчове мастило для бривера</li>
+                                <li>• кава Imperial свіжообсмажена</li>
+                            </ul>
+                            <div class="price">₴ 3300</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+                    </div>
+
+                    <!-- Папка Засоби чищення -->
+                    <div class="category-folder" onclick="toggleSubGallery('cleaning-folder')">
+                        <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D1%82.png" alt="Засоби чищення">
+                        <h3>Засоби чищення</h3>
+                        <p>Концентрати, таблетки, Milk cleaner, мастила, декальцинати</p>
+                        <p style="font-size:0.95rem;opacity:0.8;">Натисніть, щоб розгорнути</p>
+                    </div>
+
+                    <div id="cleaning-folder" class="sub-gallery">
+                        <div class="product" data-name="Концентрат для видалення накипу 1л" data-price="1100">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D1%82.png" alt="Концентрат">
+                            <h3>Концентрат для видалення накипу 1л</h3>
+                            <p>Засобу вистачає на 16 циклів чищення</p>
+                            <div class="price">₴ 1100</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Milk cleaner 0.5л" data-price="400">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9C%D1%96%D0%BB%D0%BA.png" alt="Milk cleaner">
+                            <h3>Milk cleaner 0.5л</h3>
+                            <p>Засіб для чищення молочних систем (капучинаторів)</p>
+                            <div class="price">₴ 400</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Таблетки для видалення кавових смол 50шт" data-price="600">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D1%82%D0%B0%D0%B1%D0%BB%D0%B5%D1%82%D0%BA%D0%B8.png" alt="Таблетки">
+                            <h3>Таблетки для видалення кавових смол 50шт</h3>
+                            <p>Засіб для чищення групи заварювання від кавових смол</p>
+                            <div class="price">₴ 600</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Декальцинат (одноразовий)" data-price="200">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%9E%D0%B4%D0%BD%D0%BE%D1%80%D0%B0%D0%B7%D0%BA%D0%B0.png" alt="Декальцинат">
+                            <h3>Декальцинат (одноразовий)</h3>
+                            <p>Готовий розчин для декальцинації на одну процедуру</p>
+                            <div class="price">₴ 200</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Редукційне мастило для Delonghi" data-price="200">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D0%A0%D0%B5%D0%B4%D1%83%D0%BA%D1%86%D1%96%D0%B9%D0%BD%D0%B5%20%D0%BC%D0%B0%D1%81%D1%82%D0%B8%D0%BB%D0%BE.png" alt="Редукційне мастило">
+                            <h3>Редукційне мастило для Delonghi</h3>
+                            <p>Мастило призначене для змащування вінта трансмісії</p>
+                            <div class="price">₴ 200</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Харчове мастило" data-price="200">
+                            <img src="https://uploads.onecompiler.io/44as4qwkq/44as44gm7/%D1%85%D0%B0%D1%80%D1%87%D0%BE%D0%B2%D0%B5%20%D0%BC%D0%B0%D1%81%D1%82%D0%B8%D0%BB%D0%BE.png" alt="Харчове мастило">
+                            <h3>Харчове мастило</h3>
+                            <p>Мастило призначене для змащування бриверів (блоки заварювання) для всіх типів кавомашин</p>
+                            <div class="price">₴ 200</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+                    </div>
+<!-- НОВА ПАПКА: Сиропи до кави -->
+                    <div class="category-folder" onclick="toggleSubGallery('syrups-folder')">
+                        <img src="https://via.placeholder.com/300x200/2c1a0f/FFD700?text=Сиропи+до+кави" alt="Сиропи до кави">
+                        <h3>Сиропи до кави</h3>
+                        <p>Класичні та сезонні смаки, 700 мл – 1 л</p>
+                        <p style="font-size:0.95rem;opacity:0.8;">Натисніть, щоб розгорнути</p>
+                    </div>
+
+                    <div id="syrups-folder" class="sub-gallery">
+                        <div class="product" data-name="Сироп Ваніль (700 мл)" data-price="320">
+                            <img src="https://via.placeholder.com/260x200/2c1a0f/FFD700?text=Ваніль" alt="Сироп Ваніль">
+                            <h3>Сироп Ваніль (700 мл)</h3>
+                            <p>Класичний ванільний смак, преміум-якість</p>
+                            <div class="price">₴ 320</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Сироп Карамель (700 мл)" data-price="340">
+                            <img src="https://via.placeholder.com/260x200/2c1a0f/FFD700?text=Карамель" alt="Сироп Карамель">
+                            <h3>Сироп Карамель (700 мл)</h3>
+                            <p>Насичений карамельний смак</p>
+                            <div class="price">₴ 340</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Сироп Горіх (700 мл)" data-price="350">
+                            <img src="https://via.placeholder.com/260x200/2c1a0f/FFD700?text=Горіх" alt="Сироп Горіх">
+                            <h3>Сироп Горіх (700 мл)</h3>
+                            <p>Лісовий горіх, дуже ароматний</p>
+                            <div class="price">₴ 350</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Сироп Шоколад (700 мл)" data-price="330">
+                            <img src="https://via.placeholder.com/260x200/2c1a0f/FFD700?text=Шоколад" alt="Сироп Шоколад">
+                            <h3>Сироп Шоколад (700 мл)</h3>
+                            <p>Натуральний шоколадний смак</p>
+                            <div class="price">₴ 330</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Сироп Ірландський крем (700 мл)" data-price="360">
+                            <img src="https://via.placeholder.com/260x200/2c1a0f/FFD700?text=Ірландський+крем" alt="Сироп Ірландський крем">
+                            <h3>Сироп Ірландський крем (700 мл)</h3>
+                            <p>Смак Baileys, без алкоголю</p>
+                            <div class="price">₴ 360</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Сироп Солона карамель (700 мл)" data-price="370">
+                            <img src="https://via.placeholder.com/260x200/2c1a0f/FFD700?text=Солона+карамель" alt="Сироп Солона карамель">
+                            <h3>Сироп Солона карамель (700 мл)</h3>
+                            <p>Модний смак солоної карамелі</p>
+                            <div class="price">₴ 370</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Сироп Маракуя (700 мл)" data-price="380">
+                            <img src="https://via.placeholder.com/260x200/2c1a0f/FFD700?text=Маракуя" alt="Сироп Маракуя">
+                            <h3>Сироп Маракуя (700 мл)</h3>
+                            <p>Екзотичний тропічний смак</p>
+                            <div class="price">₴ 380</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+
+                        <div class="product" data-name="Сироп Кленовий (700 мл)" data-price="360">
+                            <img src="https://via.placeholder.com/260x200/2c1a0f/FFD700?text=Кленовий" alt="Сироп Кленовий">
+                            <h3>Сироп Кленовий (700 мл)</h3>
+                            <p>Натуральний кленовий смак</p>
+                            <div class="price">₴ 360</div>
+                            <div class="add-to-cart-area">
+                                <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                                <span class="quantity-display">0</span>
+                                <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                            <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                        </div>
+                    </div>
+
+                    <!-- Запчастини -->
+                    <div class="product" data-name="Запчастини" data-price="450">
+                        <img src="https://images.unsplash.com/photo-1587734195503-904fca47e659" alt="Запчастини">
+                        <h3>Запчастини</h3>
+                        <p>Ремкомплекти, ущільнювачі, насоси, нагрівачі, бойлери</p>
+                        <div class="price">від ₴ 450</div>
+                        <div class="add-to-cart-area">
+                            <button class="quantity-btn" onclick="changeQty(this,-1)">−</button>
+                            <span class="quantity-display">0</span>
+                            <button class="quantity-btn" onclick="changeQty(this,1)">+</button>
+                        </div>
+                        <button class="product-btn" onclick="addToCart(this)">Додати в кошик</button>
+                    </div>
+                </div>
+                    
+
+                <p style="margin-top:4rem;opacity:0.6;text-align:center;">───────────────────────────────────────────────</p>
+            </div>
+        </section>
+
+        <!-- about та contact без змін -->
+        <section id="about">
+            <h2>⚙️ CMLabs</h2>
+            <p>Ми не просто ремонтуємо кавомашини — ми створюємо комплексні проекти їх відновлення. Кваліфікований підхід, оригінальні запчастини та справжня любов до своєї справи — ось що робить кожну кавомашину ідеальною знову.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Готові перетворити вашу мрію на реальність?</h2>
+            <h2>Зв’яжіться з нами</h2>
+            <p>Viber / Телефон: <span class="highlight"><a href="tel:+380681043408">+380681043408</a></span></p>
+            <p>Telegram: <span class="highlight"><a href="https://t.me/CMLabsUA">@CMLabsUA</a></span></p>
+        </section>
+    </main>
+
+    <script>
+        let cart = [];
+
+        function loadCart() {
+            const saved = localStorage.getItem('cmlabs_cart');
+            if (saved) {
+                cart = JSON.parse(saved);
+                updateCart();
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('cmlabs_cart', JSON.stringify(cart));
+        }
+
+        function changeQty(btn, delta) {
+            const display = btn.parentElement.querySelector('.quantity-display');
+            let val = parseInt(display.textContent) || 0;
+            val = Math.max(0, val + delta);
+            display.textContent = val;
+        }
+
+        function addToCart(btn) {
+            const product = btn.closest('.product');
+            const qtyEl = product.querySelector('.quantity-display');
+            const qty = parseInt(qtyEl.textContent) || 0;
+            if (qty <= 0) return;
+
+            const name = product.querySelector('h3').textContent.trim();
+            const priceStr = product.querySelector('.price').textContent.replace(/[^0-9]/g,'');
+            const price = parseInt(priceStr) || 0;
+
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.quantity += qty;
+            } else {
+                cart.push({ name, price, quantity: qty });
+            }
+
+            qtyEl.textContent = '0';
+            updateCart();
+            saveCart();
+        }
+
+        function updateCart() {
+            const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalSum = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+            const bar = document.getElementById('cart-bar');
+            document.getElementById('cart-count').textContent = totalQty;
+            document.getElementById('cart-total').textContent = '₴ ' + totalSum.toLocaleString('uk-UA');
+
+            const showBar = totalQty > 0;
+            bar.style.display = showBar ? 'flex' : 'none';
+            document.getElementById('clear-cart-btn').style.display = showBar ? 'inline-block' : 'none';
+        }
+
+        function clearCart() {
+            if (confirm("Очистити кошик? Усі товари буде видалено.")) {
+                cart = [];
+                updateCart();
+                saveCart();
+            }
+        }
+
+        function orderCart() {
+            if (cart.length === 0) return;
+
+            let msg = "Хочу замовити:\n\n";
+            cart.forEach(item => {
+                msg += `• ${item.name} × ${item.quantity} шт — ₴ ${item.price * item.quantity}\n`;
+            });
+            msg += `\nЗагальна сума: ₴ ${cart.reduce((s,i)=>s + i.price * i.quantity,0)}`;
+
+            const encoded = encodeURIComponent(msg);
+            window.location.href = `viber://chat?number=%2B380681043408&text=${encoded}`;
+        }
+
+        function toggleSubGallery(id) {
+            document.getElementById(id).classList.toggle('active');
+        }
+
+        function show(id) {
+            document.querySelectorAll('section').forEach(el => el.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        if (window.innerWidth <= 768) {
+            const logo = document.querySelector('.logo');
+            window.addEventListener('scroll', () => {
+                logo.classList.toggle('scrolled', window.scrollY > 140);
+            });
+        }
+
+        window.addEventListener('load', loadCart);
+    </script>
+</body>
+</html>
